@@ -14,6 +14,16 @@ Page 2 shows the full route. Select **View details** to follow the enlarged
 sections on pages 3–6. Try selecting **A1** at the bottom of page 3 to jump
 to the matching arrow on page 4.
 
+## Example of a flowchart split across rows and columns
+
+[Read the Markdown source](examples/ferry-map.md) or
+[open the six-page PDF](output/pdf/ferry-map.pdf) for **The Button Isles ferry
+map**. This fictional map shows 112 stops in one monochrome Mermaid flowchart.
+
+Page 2 shows the full map. Pages 3–6 form a 2×2 grid. Start at **Stamp Pier**
+on page 3 and select **1** to go across to page 4, **6** to go down to page 6,
+then **10** to go back across to page 5.
+
 ## Requirements
 
 On Linux, install Bash 4+, Node.js 20+ with npm 9+, Pandoc with sandbox
@@ -52,12 +62,13 @@ npm cache. Rerun it after pulling changes to the dependency files.
 
 ## Convert a document
 
-After setup, run the example from the repository root. This creates
-`examples/long-flowchart.pdf` beside the source and leaves the linked PDF
-in `output/pdf/` untouched.
+After setup, run either example from the repository root. Each command
+creates a PDF beside its Markdown source and leaves the linked PDFs in
+`output/pdf/` untouched.
 
 ```bash
 ./scripts/md-to-pdf.sh examples/long-flowchart.md
+./scripts/md-to-pdf.sh examples/ferry-map.md
 ```
 
 Run the launcher from any directory. Omit the second path to save next to
