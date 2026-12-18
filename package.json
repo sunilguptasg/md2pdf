@@ -1,0 +1,19 @@
+{
+  "name": "md2pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Convert Markdown with Mermaid diagrams to linked, readable A4 PDFs.",
+  "engines": {
+    "node": ">=20",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "convert": "./scripts/md-to-pdf.sh",
+    "test": "node --test tests/scripts/md-to-pdf.test.mjs"
+  },
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "11.16.0",
+    "mermaid": "11.16.0",
+    "puppeteer": "24.43.1"
+  }
+}

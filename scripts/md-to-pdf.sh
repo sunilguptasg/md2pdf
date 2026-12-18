@@ -38,12 +38,20 @@ if [[ ${output,,} != *.pdf || -e $output || -L $output || ! -d $(dirname -- "$ou
     echo "Choose an unused .pdf path in an existing directory." >&2
     exit 2
 fi
-for tool in node pandoc mmdc google-chrome; do
+for tool in node pandoc google-chrome; do
     if ! command -v "$tool" >/dev/null; then
         echo "Required command missing from PATH: $tool" >&2
         exit 1
     fi
 done
 
+# Prefer this checkout's locked dependencies, even when called from another directory.
+script_dir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+cli="$script_dir/../node_modules/.bin/mmdc"
+if [[ ! -x $cli ]] && ! cli=$(command -v mmdc); then
+    echo "Mermaid CLI is missing. Run $script_dir/../setup.sh first." >&2
+    exit 1
+fi
+
 umask 077
-exec node "$(dirname -- "$0")/md-to-pdf.mjs" "$(command -v mmdc)" "$(command -v google-chrome)" "$input" "$output" "$split"
+exec node "$script_dir/md-to-pdf.mjs" "$cli" "$(command -v google-chrome)" "$input" "$output" "$split"

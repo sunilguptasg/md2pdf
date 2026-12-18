@@ -1,6 +1,7 @@
 # Convert Markdown with Mermaid to PDF
 
-Run [md-to-pdf.sh](md-to-pdf.sh) from the repository root on a trusted Markdown file.
+From the repository root, follow the [installation guide](../README.md#install)
+and run `./setup.sh` once. Then run [md-to-pdf.sh](md-to-pdf.sh) on trusted Markdown.
 
 ```bash
 ./scripts/md-to-pdf.sh ~/Downloads/architecture.md
@@ -28,5 +29,4 @@ and keeps the overview.
 `--no-split` keeps only overviews. `--split-diagram 2` selects the second Mermaid
 block and splits it into landscape rows, keeping groups whole.
 
-Requires Bash, Node.js, Pandoc, Google Chrome and Mermaid CLI (`mmdc`) with
-Puppeteer. Keep the `.sh`, `.mjs` and `.css` files together.
+Run `npm test` from the checkout to verify the installation with Chrome and Poppler.

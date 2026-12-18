@@ -1,25 +1,68 @@
 # md2pdf
 
-Convert trusted Markdown files with Mermaid diagrams to PDF locally. From the
-repository root, run [md-to-pdf.sh](scripts/md-to-pdf.sh) with an input file
-and an optional output path. Omit the output path to save beside the source.
-See the [quick start](scripts/readme.md) for a short guide.
-
-```bash
-cd ~/md2pdf
-./scripts/md-to-pdf.sh ~/Downloads/architecture.md
-./scripts/md-to-pdf.sh ~/Downloads/ragflow.md ~/Downloads/ragflow-auto.pdf
-./scripts/md-to-pdf.sh ~/Downloads/patch.md ~/Downloads/patch-layout.pdf
-./scripts/md-to-pdf.sh --no-split ~/Downloads/architecture.md ~/Downloads/overview.pdf
-./scripts/md-to-pdf.sh --split-diagram 2 ~/Downloads/architecture.md ~/Downloads/architecture-readable.pdf
-```
+Convert trusted Markdown files with Mermaid diagrams to PDF locally. The
+converter preserves dark themes and adds linked detail pages when flowchart
+labels would print below 9 pt.
 
 ## Requirements
 
-Use Bash, Node, Pandoc, Google Chrome and the npm installation of
-`@mermaid-js/mermaid-cli` with its Puppeteer peer available to `mmdc`.
-Keep the adjacent `.mjs` and `.css` files with the launcher. The tested Linux
-versions are Node 20, Pandoc 3.1.3, Chrome 159 and Mermaid CLI 11.16.
+On Linux, install Bash 4+, Node.js 20+ with npm 9+, Pandoc with sandbox
+support and Google Chrome. Setup looks for `node`, `npm`, `pandoc` and
+`google-chrome` on your `PATH`. Tests also use Poppler's `pdfinfo`, `pdftotext`
+and `pdftoppm`. Liberation fonts help match the tested layout.
+
+On Ubuntu or Linux Mint, the following commands install Git, Pandoc, Poppler
+and the fonts.
+
+```bash
+sudo apt-get update
+sudo apt-get install git pandoc poppler-utils fonts-liberation
+```
+
+Install [Node.js with npm](https://nodejs.org/en/download) and
+[Google Chrome](https://www.google.com/chrome/) if needed. The tested versions
+are Node.js 20.19.6, npm 11.7.0, Pandoc 3.1.3 and Chrome 159.
+
+## Install
+
+Sign in with a GitHub account that has access to this private repository.
+If you already have a checkout, skip the clone command.
+
+```bash
+git clone https://github.com/sunilguptasg/md2pdf.git ~/md2pdf
+cd ~/md2pdf
+./setup.sh
+```
+
+Setup checks the system tools, then uses `npm ci` to install the versions in
+[package-lock.json](package-lock.json). It replaces this checkout's
+`node_modules` directory and leaves global packages alone. It skips package
+install scripts, including Puppeteer's browser download, because rendering
+uses the installed Google Chrome. Setup needs access to npm or a populated
+npm cache. Rerun it after pulling changes to the dependency files.
+
+## Convert a document
+
+Try the included README first. This creates `README.pdf` in the repository.
+
+```bash
+./scripts/md-to-pdf.sh README.md
+```
+
+Run the launcher from any directory. Omit the second path to save next to
+the input file. For an explicit destination, choose an unused PDF filename
+in an existing directory.
+
+```bash
+~/md2pdf/scripts/md-to-pdf.sh ~/Downloads/architecture.md
+~/md2pdf/scripts/md-to-pdf.sh ~/Downloads/patch.md ~/Downloads/patch-layout.pdf
+~/md2pdf/scripts/md-to-pdf.sh --no-split ~/Downloads/agents.md ~/Downloads/overview.pdf
+~/md2pdf/scripts/md-to-pdf.sh --split-diagram 2 ~/Downloads/architecture.md ~/Downloads/detail.pdf
+```
+
+From the checkout, `npm run convert -- INPUT.md [OUTPUT.pdf]` runs the same
+[launcher](scripts/md-to-pdf.sh). See the [quick start](scripts/readme.md)
+for more examples.
 
 ## Conversion and diagram layout
 
@@ -62,6 +105,17 @@ versions are Node 20, Pandoc 3.1.3, Chrome 159 and Mermaid CLI 11.16.
 
 ## Tests
 
-Run `node --test tests/scripts/md-to-pdf.test.mjs` for isolated examples and
-failure checks. These require local Chrome and Poppler's `pdfinfo`, `pdftotext`
-and `pdftoppm`.
+From the checkout, run `npm test`. The tests use temporary Markdown files,
+headless Chrome and Poppler to check the PDFs. They leave your documents alone.
+
+## Troubleshooting
+
+- **Missing tool or old Node.js version** — Check `node --version`,
+  `npm --version`, `pandoc --version` and `google-chrome --version` in the
+  same terminal, then rerun `./setup.sh`.
+- **Missing Mermaid CLI or different output on another machine** — Rerun
+  `./setup.sh`. The launcher prefers `node_modules/.bin/mmdc` and falls back
+  to a global `mmdc` for older installations. Use `npm ls --depth=0` to
+  check the local versions in [package.json](package.json).
+- **Existing output** — Pick a new filename. The converter never replaces
+  an existing PDF.
