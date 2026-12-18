@@ -1,0 +1,128 @@
+@page {
+  size: A4 portrait;
+  margin: 17mm 16mm 19mm;
+  @bottom-right {
+    content: counter(page) "  /  " counter(pages);
+    font: 9pt "Liberation Sans", sans-serif;
+    color: #52667c;
+  }
+}
+@page wide { size: A4 landscape; margin: 12mm 16mm 16mm; }
+@page tall { size: A4 portrait; margin: 12mm 16mm 16mm; }
+@page detail {
+  size: A4 landscape;
+  margin: 6mm 7mm 9mm;
+  @bottom-left {
+    content: "Matching labels connect lines across pages. Select a label to follow the line.";
+    font: 9pt "Liberation Sans", sans-serif;
+    color: #52667c;
+  }
+}
+body {
+  margin: 0;
+  font: 11pt/1.46 "Liberation Sans", sans-serif;
+  color: #203348;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
+}
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  color: #142f4b;
+  margin: 1.1em 0 .4em;
+  break-after: avoid;
+}
+h1 { font-size: 25pt; border-bottom: 2pt solid #167575; padding-bottom: 3mm; }
+h1:first-child { margin-top: 0; }
+h2 { font-size: 16pt; }
+h3 { font-size: 13pt; }
+p, ul, ol { margin: 0 0 .8em; orphans: 2; widows: 2; }
+a[href] { color: #006664; text-underline-offset: 2px; }
+nav { padding: 3mm 4mm; margin: 4mm 0 6mm; background: #f0f6f7; }
+nav::before { content: "Contents"; font-weight: bold; }
+nav ul { list-style: none; padding-left: 1em; margin: 0; }
+nav > ul, nav > ul > li:only-child > ul { padding: 0; }
+nav a { text-decoration: none; }
+code { font: .91em "Liberation Mono", monospace; }
+pre { padding: 3mm; background: #f3f6f9; font-size: 9.5pt; }
+pre, pre > code.sourceCode, pre > code.sourceCode > span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+div.sourceCode { overflow: visible; }
+blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 2pt solid #167575; }
+/* Chrome scales the entire print job down if a table or a grid track overflows. */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 9.5pt; line-height: 1.35; }
+th, td, td code, th code { overflow-wrap: anywhere; white-space: normal; }
+th, td { text-align: left; vertical-align: top; padding: 1.7mm 2.1mm; border-bottom: 1px solid #d6e1e8; }
+th { color: white; background: #244762; }
+tr:nth-child(even) { background: #f1f6f8; }
+tr, figure, img { break-inside: avoid; }
+img { max-width: 100%; max-height: 251mm; object-fit: contain; }
+figure { margin: 3mm 0; }
+figure img { display: block; margin: auto; }
+figure.wide, figure.tall { margin: 0; break-before: page; break-after: page; }
+figure.wide { page: wide; }
+figure.tall { page: tall; }
+figcaption {
+  font-size: 11pt;
+  font-weight: bold;
+  color: #165463;
+  padding-bottom: 2mm;
+  border-bottom: 1pt solid #bdced7;
+  margin-bottom: 4mm;
+}
+figcaption > a { float: right; font-size: 10pt; }
+figure.detail {
+  page: detail;
+  break-before: page;
+  break-after: page;
+  margin: 0;
+  height: 194mm;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 8mm 1fr;
+  align-items: center;
+}
+.detail figcaption {
+  display: flex;
+  min-width: 0;
+  gap: 7mm;
+  align-items: baseline;
+  font-size: 10pt;
+  margin: 0;
+  white-space: nowrap;
+}
+.detail strong { min-width: 0; font-size: 13pt; flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.detail strong.compact { font-size: 10pt; line-height: 1.06; white-space: normal; max-height: 2.12em; }
+.detail figcaption:has(.compact) { padding-bottom: .5mm; align-items: center; }
+.panel { position: relative; margin: auto; }
+.panel a[href] {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  background: #145961;
+  color: white;
+  font: bold 9pt/5mm "Liberation Sans", sans-serif;
+  width: 7.5mm;
+  border-radius: 1mm;
+  text-decoration: none;
+}
+.above { bottom: 100%; }
+.below { top: 100%; }
+@page column {
+  size: A4 portrait;
+  margin: 6mm 7mm 9mm;
+  @bottom-left {
+    content: "Select a matching label to follow a line across pages.";
+    font: 9pt "Liberation Sans", sans-serif;
+    color: #52667c;
+  }
+}
+figure.detail.column { page: column; height: 281mm; }
+.detail .panel img { max-width: none; max-height: none; }
+.panel a.left, .panel a.right { transform: translateY(-50%); }
+.panel a.left { right: 100%; }
+.panel a.right { left: 100%; }
+.panel .leader { position: absolute; height: 1px; background: #145961; transform-origin: left center; }
+.detail-index { float: right; font-size: 10pt; }
+.detail-index a { margin-left: 3mm; }
