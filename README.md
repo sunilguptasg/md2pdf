@@ -4,6 +4,9 @@ Convert trusted Markdown files with Mermaid diagrams to PDF locally. The
 converter preserves dark themes and adds linked detail pages when flowchart
 labels would print below 9 pt.
 
+Dashed lines in the previews mark page breaks. Circled numbers show which
+PDF page contains each section. Select either preview to enlarge it.
+
 ## Example of a multi-page flowchart
 
 [Read the Markdown source](examples/long-flowchart.md) or
@@ -14,6 +17,8 @@ Page 2 shows the full route. Select **View details** to follow the enlarged
 sections on pages 3–6. Try selecting **A1** at the bottom of page 3 to jump
 to the matching arrow on page 4.
 
+[![The lantern run splits at three horizontal lines into four stacked sections, one stop per page on pages 3–6.](examples/previews/long-flowchart.png)](examples/previews/long-flowchart.png)
+
 ## Example of a flowchart split across rows and columns
 
 [Read the Markdown source](examples/ferry-map.md) or
@@ -23,6 +28,8 @@ map**. This fictional map shows 112 stops in one monochrome Mermaid flowchart.
 Page 2 shows the full map. Pages 3–6 form a 2×2 grid. Start at **Stamp Pier**
 on page 3 and select **1** to go across to page 4, **6** to go down to page 6,
 then **10** to go back across to page 5.
+
+[![The ferry map splits into a 2×2 grid with pages 3 and 4 across the top and pages 5 and 6 below.](examples/previews/ferry-map.png)](examples/previews/ferry-map.png)
 
 ## Requirements
 
