@@ -4,6 +4,16 @@ Convert trusted Markdown files with Mermaid diagrams to PDF locally. The
 converter preserves dark themes and adds linked detail pages when flowchart
 labels would print below 9 pt.
 
+## Example of a multi-page flowchart
+
+[Read the Markdown source](examples/long-flowchart.md) or
+[open the six-page PDF](output/pdf/long-flowchart.pdf) for **The cloud whale’s
+lantern run**, a fictional delivery route drawn as one Mermaid flowchart.
+
+Page 2 shows the full route. Select **View details** to follow the enlarged
+sections on pages 3–6. Try selecting **A1** at the bottom of page 3 to jump
+to the matching arrow on page 4.
+
 ## Requirements
 
 On Linux, install Bash 4+, Node.js 20+ with npm 9+, Pandoc with sandbox
@@ -25,7 +35,6 @@ are Node.js 20.19.6, npm 11.7.0, Pandoc 3.1.3 and Chrome 159.
 
 ## Install
 
-Sign in with a GitHub account that has access to this private repository.
 If you already have a checkout, skip the clone command.
 
 ```bash
@@ -43,10 +52,12 @@ npm cache. Rerun it after pulling changes to the dependency files.
 
 ## Convert a document
 
-Try the included README first. This creates `README.pdf` in the repository.
+After setup, run the example from the repository root. This creates
+`examples/long-flowchart.pdf` beside the source and leaves the linked PDF
+in `output/pdf/` untouched.
 
 ```bash
-./scripts/md-to-pdf.sh README.md
+./scripts/md-to-pdf.sh examples/long-flowchart.md
 ```
 
 Run the launcher from any directory. Omit the second path to save next to
